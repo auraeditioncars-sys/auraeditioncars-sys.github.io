@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aura Edition Cars GmbH | Occasion Auto &amp; Service in Reinach</title>
+  <style>
+    :root {
+      --bg: #090b10;
+      --bg-elevated: #10131b;
+      --surface: #151923;
+      --card: #181d29;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #e11d48;
+      --accent-hover: #be123c;
+      --accent-soft: rgba(225, 29, 72, 0.14);
+      --whatsapp: #25d366;
+      --whatsapp-hover: #1ebe5d;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.18);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header & Mobile Navigation */
+    header {
+      background: rgba(9, 11, 16, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #fff;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+      flex-shrink: 0;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    nav.main-nav {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.94rem;
+      font-weight: 500;
+    }
+    nav.main-nav a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    nav.main-nav a:hover { color: #fff; }
+
+    .social-icons {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .icon-btn, .menu-toggle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.2s, background 0.2s;
+    }
+    .icon-btn:hover, .menu-toggle:hover {
+      border-color: var(--border-strong);
+      background: var(--card);
+      transform: translateY(-1px);
+    }
+    .menu-toggle { display: none; border-radius: 10px; }
+
+    /* Hero-Bereich */
+    .hero-wrapper {
+      position: relative;
+      background:
+        radial-gradient(ellipse 70% 50% at 50% 0%, rgba(225, 29, 72, 0.14), transparent 70%),
+        radial-gradient(ellipse 50% 40% at 50% 35%, rgba(255, 255, 255, 0.03), transparent 70%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 2.8rem 1.25rem 3.5rem;
+      text-align: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--accent-soft);
+      border: 1px solid rgba(225, 29, 72, 0.35);
+      color: #fda4af;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 4.8vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+      background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Sehr grosses, nahtlos eingebundenes Hauptlogo */
+    .hero-logo-wrap {
+      margin: -0.25rem auto 1rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .hero-logo {
+      width: min(560px, 92vw);
+      max-height: 460px;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      mix-blend-mode: lighten;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: clamp(1.02rem, 2.2vw, 1.16rem);
+      max-width: 650px;
+      margin: 0 auto 2rem;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 0.85rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.88rem 1.45rem;
+      border-radius: 10px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-size: 0.96rem;
+      min-height: 48px;
+      transition: transform 0.18s, box-shadow 0.18s, background 0.18s, border-color 0.18s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(225, 29, 72, 0.32);
+    }
+    .btn-primary:hover {
+      box-shadow: 0 10px 28px rgba(225, 29, 72, 0.45);
+    }
+
+    .btn-wa {
+      background: var(--whatsapp);
+      color: #052e16;
+      box-shadow: 0 8px 22px rgba(37, 211, 102, 0.22);
+    }
+    .btn-wa:hover { background: var(--whatsapp-hover); }
+
+    .btn-ig {
+      background: linear-gradient(135deg, #f58529 0%, #dd2a7b 55%, #8134af 100%);
+      color: #fff;
+      box-shadow: 0 8px 22px rgba(221, 42, 123, 0.22);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.03);
+      color: #fff;
+      border-color: var(--border-strong);
+    }
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    /* Partner-Bereich mit einheitlichen weissen Logo-Flächen */
+    .partners-box {
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+    .partners-title {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+      font-weight: 700;
+    }
+    .partners {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 230px));
+      justify-content: center;
+      gap: 1rem;
+    }
+    .partner-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.9rem;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.65rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .partner-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+    .partner-logo-box {
+      background: #ffffff;
+      border-radius: 10px;
+      width: 100%;
+      height: 70px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+    }
+    .partner-logo-box img {
+      max-height: 48px;
+      max-width: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .partner-name {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: #fff;
+      line-height: 1.2;
+    }
+    .partner-role {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.2;
+    }
+
+    /* Sektionen */
+    .section {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 4rem 1.25rem;
+      scroll-margin-top: 72px;
+    }
+    .section-head {
+      margin-bottom: 2rem;
+    }
+    .section-kicker {
+      color: #fb7185;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+      display: block;
+    }
+    .section h2 {
+      font-size: clamp(1.55rem, 3.4vw, 2.15rem);
+      font-weight: 750;
+      letter-spacing: -0.015em;
+      color: #fff;
+    }
+    .section-sub {
+      color: var(--muted);
+      margin-top: 0.45rem;
+      font-size: 0.98rem;
+      max-width: 620px;
+    }
+
+    /* AutoScout24 Container */
+    .autoscout-wrapper {
+      background: #ffffff;
+      color: #111827;
+      border-radius: 16px;
+      padding: 1.5rem;
+      min-height: 400px;
+      width: 100%;
+      overflow-x: auto;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    /* Services */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+    .card {
+      background: linear-gradient(180deg, rgba(24, 29, 41, 0.95) 0%, rgba(18, 22, 31, 0.95) 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.65rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .service-card:hover {
+      border-color: rgba(225, 29, 72, 0.45);
+      transform: translateY(-3px);
+    }
+    .service-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(225, 29, 72, 0.28);
+      color: #fb7185;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.1rem;
+    }
+    .card h3 {
+      margin-bottom: 0.65rem;
+      font-size: 1.15rem;
+      color: #fff;
+    }
+    .card p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* Über uns */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 1.25rem;
+      align-items: stretch;
+    }
+    .about-lead {
+      font-size: 1.05rem;
+      color: #e2e8f0;
+      margin-bottom: 1rem;
+    }
+    .trust-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    .trust-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.1rem 1.25rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+    }
+    .trust-check {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: #fb7185;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .trust-item strong {
+      display: block;
+      color: #fff;
+      font-size: 0.96rem;
+      margin-bottom: 0.15rem;
+    }
+    .trust-item span {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    /* Kontakt */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 1.35rem;
+      align-items: start;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.9rem;
+    }
+    .field { margin-bottom: 1rem; }
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 500;
+      margin-bottom: 0.38rem;
+      color: #cbd5e1;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 0.82rem 0.95rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: #fff;
+      font-family: inherit;
+      font-size: 16px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.2);
+    }
+
+    .info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      padding: 0.9rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .info-item:last-of-type { border-bottom: none; }
+    .info-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: #fb7185;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .info-text { color: var(--muted); font-size: 0.95rem; }
+    .info-text strong { color: #fff; display: block; margin-bottom: 0.15rem; font-size: 0.95rem; }
+    .info-text a { color: #e2e8f0; text-decoration: none; }
+    .info-text a:hover { color: #fff; text-decoration: underline; }
+
+    /* Schwebender WhatsApp-Button */
+    .floating-wa {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--whatsapp);
+      color: #052e16;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      box-shadow: 0 10px 28px rgba(37, 211, 102, 0.35);
+      z-index: 35;
+      transition: transform 0.2s;
+    }
+    .floating-wa:hover { transform: scale(1.07); }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: #07080c;
+      padding: 2.25rem 1.25rem 5.5rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .legal-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-top: 0.8rem;
+      flex-wrap: wrap;
+    }
+    .legal-links a {
+      color: var(--muted);
+      text-decoration: none;
+      padding: 0.25rem 0;
+      transition: color 0.15s;
+    }
+    .legal-links a:hover { color: #fff; }
+
+    /* Rechtstext-Modale */
+    .legal-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.84);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      padding: 1rem;
+      overflow-y: auto;
+      align-items: flex-start;
+      justify-content: center;
+    }
+    .legal-modal.active { display: flex; }
+    .legal-modal-box {
+      background: #141822;
+      color: #f3f4f6;
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      max-width: 780px;
+      width: 100%;
+      margin: 1.25rem auto;
+      padding: 1.65rem;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+    }
+    .legal-modal-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      background: var(--card);
+      color: #fff;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 0.45rem 0.9rem;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+    .legal-modal-close:hover { border-color: #fff; }
+    .legal-modal-box h2 { font-size: 1.45rem; margin-bottom: 1rem; color: #fff; padding-right: 6.5rem; }
+    .legal-modal-box h3 { font-size: 1.05rem; margin: 1.25rem 0 0.4rem; color: #fff; }
+    .legal-modal-box p { color: #cbd5e1; font-size: 0.94rem; margin-bottom: 0.65rem; }
+
+    /* Tablet & Smartphone */
+    @media (max-width: 900px) {
+      .about-grid, .contact-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      header { padding: 0.8rem 1rem; }
+      .menu-toggle { display: inline-flex; }
+
+      nav.main-nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #10131b;
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        padding: 1rem 1.25rem;
+        gap: 0.85rem;
+      }
+      nav.main-nav.open { display: flex; }
+      nav.main-nav a {
+        font-size: 1.05rem;
+        padding: 0.35rem 0;
+        color: #f8fafc;
+      }
+
+      .hero { padding: 2rem 1rem 2.5rem; }
+      .hero-logo { width: min(440px, 94vw); max-height: 360px; }
+      .btn-row .btn { width: 100%; }
+
+      .partners {
+        grid-template-columns: 1fr;
+        max-width: 300px;
+        margin: 0 auto;
+      }
+
+      .section { padding: 2.75rem 1rem; }
+      .autoscout-wrapper { padding: 0.65rem; border-radius: 12px; }
+      .form-row { grid-template-columns: 1fr; gap: 0; }
+      .card { padding: 1.35rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a class="brand" href="#top">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span>Aura Edition Cars GmbH</span>
+    </a>
+
+    <nav class="main-nav" id="main-nav" aria-label="Hauptnavigation">
+      <a href="#top" onclick="closeMobileMenu()">Home</a>
+      <a href="#autos" onclick="closeMobileMenu()">Unsere Autos</a>
+      <a href="#services" onclick="closeMobileMenu()">Unsere Services</a>
+      <a href="#ueber-uns" onclick="closeMobileMenu()">Über uns</a>
+      <a href="#kontakt" onclick="closeMobileMenu()">Kontakt</a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="social-icons" aria-label="Social Media">
+        <a class="icon-btn" href="https://wa.me/41782674250?text=Hallo%20Aura%20Edition%20Cars%2C%20ich%20habe%20eine%20Anfrage." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">
+          <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12.03 2c-5.52 0-10 4.48-10 10 0 1.77.46 3.49 1.34 5.01L2 22l5.12-1.34A9.96 9.96 0 0 0 12.03 22c5.52 0 10-4.48 10-10s-4.48-10-10-10zm5.83 14.18c-.24.68-1.41 1.3-1.95 1.38-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5-4.37-5.15-4.57-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.6-.38.8-.38.2 0 .4 0 .58.01.19.01.44-.07.69.53.25.6.85 2.08.93 2.23.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.53-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.76.83 2.06.98.3.15.5.23.58.35.07.13.07.73-.17 1.41z"/></svg>
+        </a>
+        <a class="icon-btn" href="https://www.instagram.com/auraeditioncars/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram @auraeditioncars">
+          <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85 0 3.2-.01 3.58-.07 4.85-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07-3.2 0-3.58-.01-4.85-.07-3.26-.15-4.77-1.7-4.92-4.92-.06-1.27-.07-1.64-.07-4.85 0-3.2.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zm0-2.16C8.74 0 8.33.01 7.05.07 2.7.27.27 2.7.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98 1.28.06 1.69.07 4.95.07s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zM12 16a4 4 0 1 1 4-4 4 4 0 0 1-4 4zm6.41-11.85a1.44 1.44 0 1 0 1.44 1.44 1.44 1.44 0 0 0-1.44-1.44z"/></svg>
+        </a>
+      </div>
+
+      <button class="menu-toggle" type="button" onclick="toggleMobileMenu()" aria-label="Menü öffnen" aria-expanded="false" id="menu-btn">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="hero-wrapper" id="top">
+    <section class="hero">
+      <div class="hero-eyebrow">Reinach AG · Occasion &amp; Service</div>
+      <h1>Willkommen bei Aura Edition Cars GmbH</h1>
+
+      <div class="hero-logo-wrap">
+        <img class="hero-logo" src="images/logo.jpeg" alt="Aura Edition Cars GmbH Logo" onerror="this.style.display='none'" />
+      </div>
+
+      <p>Qualitativ hochwertige Occasion-Autos, faire Preise und persönliche Beratung – inklusive MFK-Vorbereitung, Service, Reifenwechsel und Felgenreparatur.</p>
+
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#autos">Zu unserem Fahrzeugbestand</a>
+        <a class="btn btn-wa" href="https://wa.me/41782674250?text=Hallo%20Aura%20Edition%20Cars%2C%20ich%20habe%20eine%20Anfrage." target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12.03 2c-5.52 0-10 4.48-10 10 0 1.77.46 3.49 1.34 5.01L2 22l5.12-1.34A9.96 9.96 0 0 0 12.03 22c5.52 0 10-4.48 10-10s-4.48-10-10-10zm5.83 14.18c-.24.68-1.41 1.3-1.95 1.38-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5-4.37-5.15-4.57-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.6-.38.8-.38.2 0 .4 0 .58.01.19.01.44-.07.69.53.25.6.85 2.08.93 2.23.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.53-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.76.83 2.06.98.3.15.5.23.58.35.07.13.07.73-.17 1.41z"/></svg>
+          Direkt auf WhatsApp
+        </a>
+        <a class="btn btn-ig" href="https://www.instagram.com/auraeditioncars/" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85 0 3.2-.01 3.58-.07 4.85-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07-3.2 0-3.58-.01-4.85-.07-3.26-.15-4.77-1.7-4.92-4.92-.06-1.27-.07-1.64-.07-4.85 0-3.2.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zm0-2.16C8.74 0 8.33.01 7.05.07 2.7.27.27 2.7.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98 1.28.06 1.69.07 4.95.07s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zM12 16a4 4 0 1 1 4-4 4 4 0 0 1-4 4zm6.41-11.85a1.44 1.44 0 1 0 1.44 1.44 1.44 1.44 0 0 0-1.44-1.44z"/></svg>
+          Instagram
+        </a>
+        <a class="btn btn-outline" href="#services">Unsere Services</a>
+      </div>
+
+      <!-- Partner mit einheitlicher weisser Logo-Fläche -->
+      <div class="partners-box" aria-label="Unsere Partner">
+        <div class="partners-title">Unsere Partner</div>
+        <div class="partners">
+          <div class="partner-card">
+            <div class="partner-logo-box">
+              <img src="images/Cembra.jpg" alt="Cembra Logo" onerror="this.style.display='none'" />
+            </div>
+            <div class="partner-name">Cembra</div>
+            <div class="partner-role">Finanzierung &amp; Leasing</div>
+          </div>
+
+          <div class="partner-card">
+            <div class="partner-logo-box">
+              <img src="images/quality-one.png" alt="Quality One Logo" onerror="this.style.display='none'" />
+            </div>
+            <div class="partner-name">Quality One</div>
+            <div class="partner-role">Fahrzeuggarantie</div>
+          </div>
+
+          <div class="partner-card">
+            <div class="partner-logo-box">
+              <img src="images/nsa-garantie.png" alt="NSA Garantie Logo" onerror="this.style.display='none'" />
+            </div>
+            <div class="partner-name">NSA Garantie</div>
+            <div class="partner-role">Garantie-Partner</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- AutoScout24 Fahrzeugbestand -->
+  <section class="section" id="autos">
+    <div class="section-head">
+      <span class="section-kicker">Fahrzeugangebot</span>
+      <h2>Unsere aktuellen Fahrzeuge</h2>
+      <p class="section-sub">Entdecken Sie unseren aktuellen Occasion-Bestand direkt online – stets tagesaktuell über AutoScout24.</p>
+    </div>
+    <div class="autoscout-wrapper">
+      <div class="hci-container" data-config-id="18095" data-language="de" data-entry-point="search"></div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="section" id="services">
+    <div class="section-head">
+      <span class="section-kicker">Leistungen</span>
+      <h2>Unsere Services</h2>
+      <p class="section-sub">Rundum-Betreuung für Ihr Fahrzeug – transparent, zuverlässig und nach Herstellervorgaben.</p>
+    </div>
+    <div class="grid-3">
+      <article class="card service-card">
+        <div class="service-icon" aria-hidden="true">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        </div>
+        <h3>Bereit für die MFK</h3>
+        <p>Umfassende Fahrzeugkontrolle nach Herstellervorgaben und transparente Beratung rund um Wartung und Reparaturen. Wir erklären Ihnen verständlich, welche Arbeiten sinnvoll sind.</p>
+      </article>
+
+      <article class="card service-card">
+        <div class="service-icon" aria-hidden="true">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <h3>Service, Reifenwechsel &amp; Felgenreparaturen</h3>
+        <p>Fachmännische Servicearbeiten sowie grosse Auswahl an hochwertigen Pneus bewährter Hersteller inklusive professioneller Montage und Felgenkontrolle für jedes Wetter.</p>
+      </article>
+
+      <article class="card service-card">
+        <div class="service-icon" aria-hidden="true">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z"/></svg>
+        </div>
+        <h3>Professionelle Beratung &amp; Kundenservice</h3>
+        <p>Persönliche, ehrliche Beratung rund um Ihr Fahrzeug und Ihre Pneus – telefonisch, per WhatsApp, per E-Mail oder direkt bei uns vor Ort in Reinach.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Über uns -->
+  <section class="section" id="ueber-uns">
+    <div class="section-head">
+      <span class="section-kicker">Aura Edition Cars GmbH</span>
+      <h2>Über uns</h2>
+    </div>
+    <div class="about-grid">
+      <div class="card">
+        <p class="about-lead">Aura Edition Cars GmbH ist Ihr vertrauensvoller Partner für den Kauf von qualitativ hochwertigen Occasion-Autos in Reinach (AG).</p>
+        <p>Unser erfahrenes Team steht für faire Preise, erstklassigen Service und kompetente Beratung. Wir legen höchsten Wert auf Transparenz, ehrliche Kommunikation und langfristige Kundenzufriedenheit – vom ersten Gespräch bis weit nach der Fahrzeugübergabe.</p>
+      </div>
+
+      <div class="trust-list">
+        <div class="trust-item">
+          <span class="trust-check" aria-hidden="true">✓</span>
+          <div>
+            <strong>Geprüfte Occasionen</strong>
+            <span>Sorgfältig ausgewählte Fahrzeuge mit klarer Historie und Beratung.</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-check" aria-hidden="true">✓</span>
+          <div>
+            <strong>Finanzierung &amp; Garantie</strong>
+            <span>Starke Absicherung durch Cembra, Quality One und NSA Garantie.</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-check" aria-hidden="true">✓</span>
+          <div>
+            <strong>Flexible Erreichbarkeit</strong>
+            <span>Lange Öffnungszeiten Mo–Sa sowie Termine am Sonntag auf Anfrage.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kontakt -->
+  <section class="section" id="kontakt">
+    <div class="section-head">
+      <span class="section-kicker">Direkter Draht</span>
+      <h2>Kontakt &amp; Öffnungszeiten</h2>
+      <p class="section-sub">Schreiben Sie uns direkt über das Formular oder per WhatsApp – wir melden uns rasch bei Ihnen.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="card">
+        <h3>Anfrage senden</h3>
+        <form action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="74aa9bce-3054-4cc1-b4c2-49c3992ec5c8" />
+          <input type="hidden" name="subject" value="Neue Anfrage – Aura Edition Cars GmbH" />
+          <input type="checkbox" name="botcheck" style="display: none;" />
+
+          <div class="form-row">
+            <div class="field">
+              <label for="vorname">Vorname</label>
+              <input type="text" id="vorname" name="name" placeholder="Ihr Vorname" required />
+            </div>
+            <div class="field">
+              <label for="nachname">Nachname</label>
+              <input type="text" id="nachname" name="nachname" placeholder="Ihr Nachname" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="email">E-Mail-Adresse</label>
+            <input type="email" id="email" name="email" placeholder="ihre@email.ch" required />
+          </div>
+
+          <div class="field">
+            <label for="betreff">Betreff</label>
+            <input type="text" id="betreff" name="subject_user" placeholder="z. B. Besichtigung, Probefahrt oder Service" required />
+          </div>
+
+          <div class="field">
+            <label for="nachricht">Nachricht</label>
+            <textarea id="nachricht" name="message" rows="5" placeholder="Wie können wir Ihnen helfen?" required></textarea>
+          </div>
+
+          <button class="btn btn-primary" type="submit" style="width: 100%;">Nachricht absenden</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>Besuchen Sie uns</h3>
+
+        <div class="info-item">
+          <span class="info-icon" aria-hidden="true">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </span>
+          <div class="info-text">
+            <strong>Adresse</strong>
+            Bahnhofstrasse 5b, 5734 Reinach AG, Schweiz<br />
+            <a href="https://www.google.com/maps/search/?api=1&query=Bahnhofstrasse+5b,+5734+Reinach,+Schweiz" target="_blank" rel="noopener noreferrer" style="color: #fb7185; font-size: 0.88rem;">Route auf Google Maps öffnen →</a>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <span class="info-icon" aria-hidden="true">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          </span>
+          <div class="info-text">
+            <strong>E-Mail</strong>
+            <a href="mailto:auraeditioncars@gmail.com">auraeditioncars@gmail.com</a>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <span class="info-icon" aria-hidden="true">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          </span>
+          <div class="info-text">
+            <strong>Telefon &amp; WhatsApp</strong>
+            <a href="tel:+41782674250">+41 78 267 42 50</a>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <span class="info-icon" aria-hidden="true">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"/></svg>
+          </span>
+          <div class="info-text">
+            <strong>Öffnungszeiten</strong>
+            Mo – Fr: 08:00 – 21:00 Uhr<br />
+            Samstag: 08:00 – 18:00 Uhr<br />
+            Sonntag: Auf Anfrage
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Schwebender WhatsApp-Button -->
+  <a class="floating-wa" href="https://wa.me/41782674250?text=Hallo%20Aura%20Edition%20Cars%2C%20ich%20habe%20eine%20Anfrage." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Chat öffnen" title="WhatsApp schreiben">
+    <svg width="26" height="26" fill="currentColor" viewBox="0 0 24 24"><path d="M12.03 2c-5.52 0-10 4.48-10 10 0 1.77.46 3.49 1.34 5.01L2 22l5.12-1.34A9.96 9.96 0 0 0 12.03 22c5.52 0 10-4.48 10-10s-4.48-10-10-10zm5.83 14.18c-.24.68-1.41 1.3-1.95 1.38-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5-4.37-5.15-4.57-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.6-.38.8-.38.2 0 .4 0 .58.01.19.01.44-.07.69.53.25.6.85 2.08.93 2.23.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.53-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.76.83 2.06.98.3.15.5.23.58.35.07.13.07.73-.17 1.41z"/></svg>
+  </a>
+
+  <footer>
+    <div>&copy; 2026 Aura Edition Cars GmbH · Alle Rechte vorbehalten</div>
+    <div class="legal-links">
+      <a href="#impressum" onclick="openLegalModal('modal-impressum'); return false;">Impressum</a>
+      <a href="#datenschutz" onclick="openLegalModal('modal-datenschutz'); return false;">Datenschutz</a>
+      <a href="#agb" onclick="openLegalModal('modal-agb'); return false;">AGB</a>
+    </div>
+  </footer>
+
+  <!-- 1. MODAL: IMPRESSUM -->
+  <div class="legal-modal" id="modal-impressum" role="dialog" aria-modal="true" aria-labelledby="title-impressum">
+    <div class="legal-modal-box">
+      <button class="legal-modal-close" type="button" onclick="closeLegalModals()">Schliessen ✕</button>
+      <h2 id="title-impressum">Impressum</h2>
+
+      <h3>Kontaktadresse</h3>
+      <p>
+        <strong>Aura Edition Cars GmbH</strong><br />
+        Bahnhofstrasse 5b<br />
+        5734 Reinach AG<br />
+        Schweiz
+      </p>
+      <p>
+        Telefon: +41 78 267 42 50<br />
+        E-Mail: auraeditioncars@gmail.com<br />
+        Website: www.auraeditioncars.ch
+      </p>
+
+      <h3>Vertretungsberechtigte Person(en)</h3>
+      <p>Lirie Selishta</p>
+
+      <h3>Handelsregister- &amp; Unternehmensidentifikation</h3>
+      <p>
+        Rechtsform: Gesellschaft mit beschränkter Haftung (GmbH)<br />
+        Sitz: Reinach (AG)<br />
+        UID-Nummer: CHE-286.443.935<br />
+        MWST-Nummer: CHE-286.443.935 MWST
+      </p>
+
+      <h3>Haftungsausschluss</h3>
+      <p>Der Autor übernimmt keinerlei Gewähr hinsichtlich der inhaltlichen Richtigkeit, Genauigkeit, Aktualität, Zuverlässigkeit und Vollständigkeit der Informationen. Haftungsansprüche gegen den Autor wegen Schäden materieller oder immaterieller Art, welche aus dem Zugriff oder der Nutzung bzw. Nichtnutzung der veröffentlichten Informationen entstanden sind, werden ausgeschlossen.</p>
+    </div>
+  </div>
+
+  <!-- 2. MODAL: DATENSCHUTZERKLÄRUNG -->
+  <div class="legal-modal" id="modal-datenschutz" role="dialog" aria-modal="true" aria-labelledby="title-datenschutz">
+    <div class="legal-modal-box">
+      <button class="legal-modal-close" type="button" onclick="closeLegalModals()">Schliessen ✕</button>
+      <h2 id="title-datenschutz">Datenschutzerklärung</h2>
+      <p>Gestützt auf Artikel 13 der Schweizerischen Bundesverfassung und die datenschutzrechtlichen Bestimmungen des Bundes (Datenschutzgesetz, DSG) hat jede Person Anspruch auf Schutz ihrer Privatsphäre sowie auf Schutz vor Missbrauch ihrer persönlichen Daten. Wir halten diese Bestimmungen ein.</p>
+
+      <h3>1. Verantwortliche Stelle</h3>
+      <p>Aura Edition Cars GmbH, Bahnhofstrasse 5b, 5734 Reinach AG, Schweiz, E-Mail: auraeditioncars@gmail.com.</p>
+
+      <h3>2. Hosting über GitHub Pages</h3>
+      <p>Diese Website wird über GitHub Pages (GitHub Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, USA) bereitgestellt. Beim Aufruf der Website erfasst der Server automatisch technische Verbindungsdaten (z. B. IP-Adresse, Datum und Uhrzeit des Zugriffs, Browsertyp und Betriebssystem) in sogenannten Server-Logfiles, um die Sicherheit und Stabilität des Betriebs zu gewährleisten.</p>
+
+      <h3>3. Kontaktformular (Web3Forms) &amp; E-Mail-Kommunikation</h3>
+      <p>Wenn Sie uns über das Kontaktformular eine Anfrage senden, werden Ihre Angaben (Vorname, Nachname, E-Mail-Adresse, Betreff, Nachricht) zur technischen Übermittlung an unseren E-Mail-Posteingang über den Dienst Web3Forms verarbeitet. Die Daten werden ausschliesslich zur Bearbeitung Ihrer Anfrage verwendet und nicht ohne Ihre Einwilligung zu Werbezwecken an Dritte weitergegeben.</p>
+
+      <h3>4. Kommunikation via WhatsApp &amp; Instagram</h3>
+      <p>Auf unserer Website verlinken wir auf unseren WhatsApp-Kontakt sowie unser Instagram-Profil (Meta Platforms Ireland Ltd. / Meta Platforms Inc.). Wenn Sie diese externen Links anklicken, verlassen Sie unsere Website; es gelten die Datenschutzbestimmungen des jeweiligen Plattformanbieters.</p>
+
+      <h3>5. Einbindung des Fahrzeugbestands (AutoScout24)</h3>
+      <p>Zur Darstellung unseres aktuellen Fahrzeugbestands binden wir ein Widget von AutoScout24 (SMG Swiss Marketplace Group AG, Thurgauerstrasse 36, 8050 Zürich, Schweiz) ein. Beim Laden dieser Inhalte baut Ihr Browser eine direkte Verbindung zu den Servern von AutoScout24 auf, wobei Ihre IP-Adresse sowie technische Gerätedaten übermittelt werden können.</p>
+
+      <h3>6. Ihre Rechte</h3>
+      <p>Sie haben im Rahmen des geltenden Schweizer Datenschutzrechts das Recht auf Auskunft, Berichtigung oder Löschung Ihrer bei uns gespeicherten personenbezogenen Daten. Wenden Sie sich hierzu bitte an auraeditioncars@gmail.com.</p>
+    </div>
+  </div>
+
+  <!-- 3. MODAL: AGB -->
+  <div class="legal-modal" id="modal-agb" role="dialog" aria-modal="true" aria-labelledby="title-agb">
+    <div class="legal-modal-box">
+      <button class="legal-modal-close" type="button" onclick="closeLegalModals()">Schliessen ✕</button>
+      <h2 id="title-agb">Allgemeine Geschäftsbedingungen (AGB)</h2>
+
+      <h3>1. Geltungsbereich</h3>
+      <p>Diese Allgemeinen Geschäftsbedingungen gelten für sämtliche Angebote, Verkäufe von Occasion-Fahrzeugen sowie Werkstatt-, Reifen- und Serviceleistungen der Aura Edition Cars GmbH, Reinach AG, gegenüber Privat- und Geschäftskunden, sofern schriftlich nichts Abweichendes vereinbart wurde.</p>
+
+      <h3>2. Angebote und Fahrzeugbeschreibungen</h3>
+      <p>Darstellungen und Angaben zu Fahrzeugen auf unserer Website sowie auf angeschlossenen Fahrzeugbörsen (insbesondere AutoScout24) sind unverbindlich und stellen kein rechtlich bindendes Angebot dar. Zwischenverkauf, Irrtümer sowie Änderungen bei Ausstattung und Preis bleiben vorbehalten. Massgebend sind ausschliesslich die Vereinbarungen im schriftlichen Kaufvertrag.</p>
+
+      <h3>3. Preise und Zahlungsbedingungen</h3>
+      <p>Alle angegebenen Preise verstehen sich in Schweizer Franken (CHF). Bei Fahrzeugkäufen ist der Kaufpreis vor bzw. bei Fahrzeugübergabe ohne Abzug zu begleichen, sofern keine Finanzierung (z. B. über Cembra) schriftlich genehmigt und abgerechnet wird.</p>
+
+      <h3>4. Werkstatt-, Reifen- und MFK-Arbeiten</h3>
+      <p>Kostenvoranschläge beruhen auf einer fachmännischen Einschätzung. Stellt sich während der Arbeiten heraus, dass zusätzliche Reparaturen für die Verkehrssicherheit oder MFK-Abnahme notwendig sind, wird der Kunde vorab informiert.</p>
+
+      <h3>5. Gewährleistung und Garantie</h3>
+      <p>Für Occasion-Fahrzeuge gelten die im jeweiligen Kaufvertrag festgehaltenen Garantie- und Gewährleistungsbestimmungen (inkl. allfälliger Zusatzgarantien über Partner wie Quality One oder NSA Garantie). Soweit gesetzlich zulässig, wird jede weitergehende Sach- und Rechtsgewährleistung wegbedungen.</p>
+
+      <h3>6. Anwendbares Recht und Gerichtsstand</h3>
+      <p>Es gilt ausschliesslich materielles Schweizer Recht unter Ausschluss des UN-Kaufrechts (CISG). Ausschliesslicher Gerichtsstand für sämtliche Streitigkeiten aus oder im Zusammenhang mit diesen AGB ist Reinach AG, Schweiz, soweit keine zwingenden gesetzlichen Gerichtsstände entgegenstehen.</p>
+    </div>
+  </div>
+
+  <!-- Navigation & Modale Steuerung -->
+  <script>
+    function toggleMobileMenu() {
+      const nav = document.getElementById('main-nav');
+      const btn = document.getElementById('menu-btn');
+      const isOpen = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    }
+
+    function closeMobileMenu() {
+      const nav = document.getElementById('main-nav');
+      const btn = document.getElementById('menu-btn');
+      nav.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+    }
+
+    function openLegalModal(id) {
+      closeLegalModals();
+      closeMobileMenu();
+      const modal = document.getElementById(id);
+      if (modal) {
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeLegalModals() {
+      document.querySelectorAll('.legal-modal').forEach((m) => m.classList.remove('active'));
+      document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('.legal-modal').forEach((modal) => {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeLegalModals();
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeLegalModals();
+        closeMobileMenu();
+      }
+    });
+  </script>
+
+  <!-- AutoScout24 HCI Skript -->
+  <script src="https://www.autoscout24.ch/assets/hci/v2/hci.current.js"></script>
+
+</body>
+</html>
